@@ -228,8 +228,8 @@ const options = {
         description: 'Endpoints para autenticação e autorização',
       },
       {
-        name: 'NumberConfig',
-        description: 'Endpoints para configuração numérica',
+        name: 'LayoutConfig',
+        description: 'Endpoints para configuração de layout',
       },
     ],
   },

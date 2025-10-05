@@ -1,12 +1,12 @@
 import { Router } from 'express';
 import userRoutes from './userRoutes';
 import authRoutes from './authRoutes';
-import numberConfigRoutes from './numberConfigRoutes';
+import layoutConfigRoutes from './layoutConfigRoutes';
 
 const router = Router();
 
 router.use('/users', userRoutes);
 router.use('/auth', authRoutes);
-router.use('/number-config', numberConfigRoutes);
+router.use('/layout-config', layoutConfigRoutes);
 
 export default router;

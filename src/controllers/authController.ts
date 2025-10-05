@@ -12,6 +12,22 @@ export class AuthController {
         this.authService = new AuthService();
     }
 
+    /**
+     * @swagger
+     * /api/auth/register:
+     *   post:
+     *     summary: Registrar um novo usuário
+     *     tags: [Auth]
+     *     requestBody:
+     *       required: true
+     *       content:
+     *         application/json:
+     *           schema:
+     *             type: object
+     *     responses:
+     *       201:
+     *         description: Usuário registrado com sucesso
+     */
     async register(req: Request, res: Response): Promise<void> {
         try {
             const registerDto = plainToClass(RegisterDto, req.body);
@@ -61,6 +77,22 @@ export class AuthController {
         }
     }
 
+    /**
+     * @swagger
+     * /api/auth/login:
+     *   post:
+     *     summary: Fazer login
+     *     tags: [Auth]
+     *     requestBody:
+     *       required: true
+     *       content:
+     *         application/json:
+     *           schema:
+     *             type: object
+     *     responses:
+     *       200:
+     *         description: Login realizado com sucesso
+     */
     async login(req: Request, res: Response): Promise<void> {
         try {
             const loginDto = plainToClass(LoginDto, req.body);
@@ -110,6 +142,18 @@ export class AuthController {
         }
     }
 
+    /**
+     * @swagger
+     * /api/auth/me:
+     *   get:
+     *     summary: Obter dados do usuário autenticado
+     *     tags: [Auth]
+     *     security:
+     *       - bearerAuth: []
+     *     responses:
+     *       200:
+     *         description: Dados do usuário retornados com sucesso
+     */
     async me(req: AuthenticatedRequest, res: Response): Promise<void> {
         try {
             const userId = req.userId;
