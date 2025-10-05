@@ -15,8 +15,6 @@ export class UserController {
    *   post:
    *     summary: Criar um novo usuário
    *     tags: [Users]
-   *     security:
-   *       - bearerAuth: []
    *     requestBody:
    *       required: true
    *       content:

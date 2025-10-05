@@ -227,6 +227,10 @@ const options = {
         name: 'Auth',
         description: 'Endpoints para autenticação e autorização',
       },
+      {
+        name: 'NumberConfig',
+        description: 'Endpoints para configuração numérica',
+      },
     ],
   },
   apis: ['./src/controllers/*.ts'],

@@ -12,79 +12,6 @@ export class AuthController {
         this.authService = new AuthService();
     }
 
-    /**
-     * @swagger
-     * /api/auth/register:
-     *   post:
-     *     summary: Registrar um novo usuário
-     *     tags: [Auth]
-     *     requestBody:
-     *       required: true
-     *       content:
-     *         application/json:
-     *           schema:
-     *             type: object
-     *             required:
-     *               - name
-     *               - email
-     *               - password
-     *               - phone
-     *               - position
-     *               - birthDate
-     *               - message
-     *             properties:
-     *               name:
-     *                 type: string
-     *                 example: "João Silva"
-     *               email:
-     *                 type: string
-     *                 example: "joao.silva@exemplo.com"
-     *               password:
-     *                 type: string
-     *                 example: "123456"
-     *                 minLength: 6
-     *               phone:
-     *                 type: string
-     *                 example: "+5511999999999"
-     *               position:
-     *                 type: string
-     *                 example: "Desenvolvedor"
-     *               birthDate:
-     *                 type: string
-     *                 format: date
-     *                 example: "1990-01-01"
-     *               message:
-     *                 type: string
-     *                 example: "Olá, gostaria de me cadastrar no sistema"
-     *     responses:
-     *       201:
-     *         description: Usuário registrado com sucesso
-     *         content:
-     *           application/json:
-     *             schema:
-     *               type: object
-     *               properties:
-     *                 success:
-     *                   type: boolean
-     *                   example: true
-     *                 message:
-     *                   type: string
-     *                   example: "Usuário registrado com sucesso"
-     *                 data:
-     *                   type: object
-     *                   properties:
-     *                     user:
-     *                       $ref: '#/components/schemas/User'
-     *                     token:
-     *                       type: string
-     *                       example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-     *       400:
-     *         description: Dados inválidos
-     *       409:
-     *         description: Email já está em uso
-     *       500:
-     *         description: Erro interno do servidor
-     */
     async register(req: Request, res: Response): Promise<void> {
         try {
             const registerDto = plainToClass(RegisterDto, req.body);
@@ -134,57 +61,6 @@ export class AuthController {
         }
     }
 
-    /**
-     * @swagger
-     * /api/auth/login:
-     *   post:
-     *     summary: Fazer login
-     *     tags: [Auth]
-     *     requestBody:
-     *       required: true
-     *       content:
-     *         application/json:
-     *           schema:
-     *             type: object
-     *             required:
-     *               - email
-     *               - password
-     *             properties:
-     *               email:
-     *                 type: string
-     *                 example: "joao.silva@exemplo.com"
-     *               password:
-     *                 type: string
-     *                 example: "123456"
-     *     responses:
-     *       200:
-     *         description: Login realizado com sucesso
-     *         content:
-     *           application/json:
-     *             schema:
-     *               type: object
-     *               properties:
-     *                 success:
-     *                   type: boolean
-     *                   example: true
-     *                 message:
-     *                   type: string
-     *                   example: "Login realizado com sucesso"
-     *                 data:
-     *                   type: object
-     *                   properties:
-     *                     user:
-     *                       $ref: '#/components/schemas/User'
-     *                     token:
-     *                       type: string
-     *                       example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-     *       400:
-     *         description: Dados inválidos
-     *       401:
-     *         description: Credenciais inválidas
-     *       500:
-     *         description: Erro interno do servidor
-     */
     async login(req: Request, res: Response): Promise<void> {
         try {
             const loginDto = plainToClass(LoginDto, req.body);
@@ -234,39 +110,6 @@ export class AuthController {
         }
     }
 
-    /**
-     * @swagger
-     * /api/auth/me:
-     *   get:
-     *     summary: Obter dados do usuário autenticado
-     *     tags: [Auth]
-     *     security:
-     *       - bearerAuth: []
-     *     responses:
-     *       200:
-     *         description: Dados do usuário retornados com sucesso
-     *         content:
-     *           application/json:
-     *             schema:
-     *               type: object
-     *               properties:
-     *                 success:
-     *                   type: boolean
-     *                   example: true
-     *                 message:
-     *                   type: string
-     *                   example: "Dados do usuário retornados com sucesso"
-     *                 data:
-     *                   $ref: '#/components/schemas/User'
-     *       401:
-     *         description: Token não fornecido
-     *       403:
-     *         description: Token inválido
-     *       404:
-     *         description: Usuário não encontrado
-     *       500:
-     *         description: Erro interno do servidor
-     */
     async me(req: AuthenticatedRequest, res: Response): Promise<void> {
         try {
             const userId = req.userId;
