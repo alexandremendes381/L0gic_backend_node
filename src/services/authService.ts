@@ -1,37 +1,37 @@
 import bcrypt from 'bcryptjs';
 import * as jwt from 'jsonwebtoken';
-import { User } from '../entities/User';
-import { UserRepository } from '../repositories/userRepository';
+import { Lead } from '../entities/Lead';
+import { LeadRepository } from '../repositories/leadRepository';
 import { LoginDto, RegisterDto } from '../dto/authDto';
 
 export class AuthService {
-    private userRepository: UserRepository;
+    private leadRepository: LeadRepository;
 
     constructor() {
-        this.userRepository = new UserRepository();
+        this.leadRepository = new LeadRepository();
     }
 
-    async register(registerDto: RegisterDto): Promise<{ user: User, token: string }> {
+    async register(registerDto: RegisterDto): Promise<{ lead: Lead, token: string }> {
         try {
-            const existingUser = await this.userRepository.getUserByEmail(registerDto.email);
-            if (existingUser) {
+            const existingLead = await this.leadRepository.getLeadByEmail(registerDto.email);
+            if (existingLead) {
                 throw new Error('Email já está em uso');
             }
 
             const hashedPassword = await bcrypt.hash(registerDto.password, 10);
 
-            const userData = {
+            const leadData = {
                 ...registerDto,
                 password: hashedPassword
             };
 
-            const user = await this.userRepository.createUser(userData);
+            const lead = await this.leadRepository.createLead(leadData);
 
-            const token = this.generateToken(user.id);
-            const { password, ...userWithoutPassword } = user;
+            const token = this.generateToken(lead.id);
+            const { password, ...leadWithoutPassword } = lead;
 
             return {
-                user: userWithoutPassword as User,
+                lead: leadWithoutPassword as Lead,
                 token
             };
         } catch (error) {
@@ -42,27 +42,27 @@ export class AuthService {
         }
     }
 
-    async login(loginDto: LoginDto): Promise<{ user: User, token: string }> {
+    async login(loginDto: LoginDto): Promise<{ lead: Lead, token: string }> {
         try {
-            const user = await this.userRepository.getUserByEmail(loginDto.email);
-            if (!user) {
+            const lead = await this.leadRepository.getLeadByEmail(loginDto.email);
+            if (!lead) {
                 throw new Error('Credenciais inválidas');
             }
 
-            if (!user.password) {
-                throw new Error('Usuário não possui senha definida. Contate o administrador.');
+            if (!lead.password) {
+                throw new Error('Lead não possui senha definida. Contate o administrador.');
             }
 
-            const isPasswordValid = await bcrypt.compare(loginDto.password, user.password);
+            const isPasswordValid = await bcrypt.compare(loginDto.password, lead.password);
             if (!isPasswordValid) {
                 throw new Error('Credenciais inválidas');
             }
 
-            const token = this.generateToken(user.id);
-            const { password, ...userWithoutPassword } = user;
+            const token = this.generateToken(lead.id);
+            const { password, ...leadWithoutPassword } = lead;
 
             return {
-                user: userWithoutPassword as User,
+                lead: leadWithoutPassword as Lead,
                 token
             };
         } catch (error) {
@@ -73,17 +73,17 @@ export class AuthService {
         }
     }
 
-    async getUserById(id: number): Promise<User | null> {
+    async getLeadById(id: number): Promise<Lead | null> {
         try {
-            const user = await this.userRepository.getUserById(id);
-            if (!user) {
+            const lead = await this.leadRepository.getLeadById(id);
+            if (!lead) {
                 return null;
             }
 
-            const { password, ...userWithoutPassword } = user;
-            return userWithoutPassword as User;
+            const { password, ...leadWithoutPassword } = lead;
+            return leadWithoutPassword as Lead;
         } catch (error) {
-            throw new Error('Erro ao buscar usuário');
+            throw new Error('Erro ao buscar lead');
         }
     }
 

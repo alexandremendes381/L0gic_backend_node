@@ -91,16 +91,16 @@ export class LayoutConfigController {
                 return;
             }
 
-            const user = await this.authService.getUserById(userId);
-            if (!user) {
+            const lead = await this.authService.getLeadById(userId);
+            if (!lead) {
                 res.status(404).json({
                     success: false,
-                    message: 'Usuário não encontrado'
+                    message: 'Lead não encontrado'
                 });
                 return;
             }
 
-            const config = await this.layoutConfigService.updateLayoutConfig(updateDto, user.name);
+            const config = await this.layoutConfigService.updateLayoutConfig(updateDto, lead.name);
 
             res.status(200).json({
                 success: true,

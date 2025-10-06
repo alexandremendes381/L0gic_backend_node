@@ -1,20 +1,20 @@
 import { Request, Response } from 'express';
-import { UserService } from '../services/userService';
-import { CreateUserDto, UpdateUserDto } from '../dto/userDto';
+import { LeadService } from '../services/leadService';
+import { CreateLeadDto, UpdateLeadDto } from '../dto/leadDto';
 
-export class UserController {
-  private userService: UserService;
+export class LeadController {
+  private leadService: LeadService;
 
   constructor() {
-    this.userService = new UserService();
+    this.leadService = new LeadService();
   }
 
   /**
    * @swagger
-   * /api/users:
+   * /api/leads:
    *   post:
-   *     summary: Criar um novo usuário
-   *     tags: [Users]
+   *     summary: Criar um novo lead
+   *     tags: [Leads]
    *     requestBody:
    *       required: true
    *       content:
@@ -62,11 +62,11 @@ export class UserController {
    *       500:
    *         description: Erro interno do servidor
    */
-  createUser = async (req: Request, res: Response): Promise<void> => {
+  createLead = async (req: Request, res: Response): Promise<void> => {
     try {
-      const userData: CreateUserDto = req.body;
-      const user = await this.userService.createUser(userData);
-      res.status(201).json(user);
+      const leadData: CreateLeadDto = req.body;
+      const lead = await this.leadService.createLead(leadData);
+      res.status(201).json(lead);
     } catch (error) {
       if (error instanceof Error) {
         res.status(400).json({ error: error.message });
@@ -78,10 +78,10 @@ export class UserController {
 
   /**
    * @swagger
-   * /api/users:
+   * /api/leads:
    *   get:
-   *     summary: Obter todos os usuários
-   *     tags: [Users]
+   *     summary: Obter todos os leads
+   *     tags: [Leads]
    *     security:
    *       - bearerAuth: []
    *     responses:
@@ -115,10 +115,10 @@ export class UserController {
    *       500:
    *         description: Erro interno do servidor
    */
-  getAllUsers = async (req: Request, res: Response): Promise<void> => {
+  getAllLeads = async (req: Request, res: Response): Promise<void> => {
     try {
-      const users = await this.userService.getAllUsers();
-      res.json(users);
+      const leads = await this.leadService.getAllLeads();
+      res.json(leads);
     } catch (error) {
       res.status(500).json({ error: 'Erro interno do servidor' });
     }
@@ -126,10 +126,10 @@ export class UserController {
 
   /**
    * @swagger
-   * /api/users/{id}:
+   * /api/leads/{id}:
    *   get:
-   *     summary: Obter usuário por ID
-   *     tags: [Users]
+   *     summary: Obter lead por ID
+   *     tags: [Leads]
    *     security:
    *       - bearerAuth: []
    *     parameters:
@@ -147,18 +147,18 @@ export class UserController {
    *       500:
    *         description: Erro interno do servidor
    */
-  getUserById = async (req: Request, res: Response): Promise<void> => {
+  getLeadById = async (req: Request, res: Response): Promise<void> => {
     try {
       const id = parseInt(req.params.id);
       if (isNaN(id)) {
-        res.status(400).json({ error: 'ID de usuário inválido' });
+        res.status(400).json({ error: 'ID de lead inválido' });
         return;
       }
 
-      const user = await this.userService.getUserById(id);
-      res.json(user);
+      const lead = await this.leadService.getLeadById(id);
+      res.json(lead);
     } catch (error) {
-      if (error instanceof Error && error.message === 'Usuário não encontrado') {
+      if (error instanceof Error && error.message === 'Lead não encontrado') {
         res.status(404).json({ error: error.message });
       } else {
         res.status(500).json({ error: 'Erro interno do servidor' });
@@ -168,10 +168,10 @@ export class UserController {
 
   /**
    * @swagger
-   * /api/users/{id}:
+   * /api/leads/{id}:
    *   put:
-   *     summary: Atualizar usuário
-   *     tags: [Users]
+   *     summary: Atualizar lead
+   *     tags: [Leads]
    *     security:
    *       - bearerAuth: []
    *     parameters:
@@ -217,20 +217,20 @@ export class UserController {
    *       500:
    *         description: Erro interno do servidor
    */
-  updateUser = async (req: Request, res: Response): Promise<void> => {
+  updateLead = async (req: Request, res: Response): Promise<void> => {
     try {
       const id = parseInt(req.params.id);
       if (isNaN(id)) {
-        res.status(400).json({ error: 'ID de usuário inválido' });
+        res.status(400).json({ error: 'ID de lead inválido' });
         return;
       }
 
-      const userData: UpdateUserDto = req.body;
-      const user = await this.userService.updateUser(id, userData);
-      res.json(user);
+      const leadData: UpdateLeadDto = req.body;
+      const lead = await this.leadService.updateLead(id, leadData);
+      res.json(lead);
     } catch (error) {
       if (error instanceof Error) {
-        if (error.message === 'Usuário não encontrado') {
+        if (error.message === 'Lead não encontrado') {
           res.status(404).json({ error: error.message });
         } else {
           res.status(400).json({ error: error.message });
@@ -243,10 +243,10 @@ export class UserController {
 
   /**
    * @swagger
-   * /api/users/{id}:
+   * /api/leads/{id}:
    *   delete:
-   *     summary: Excluir usuário
-   *     tags: [Users]
+   *     summary: Excluir lead
+   *     tags: [Leads]
    *     security:
    *       - bearerAuth: []
    *     parameters:
@@ -264,18 +264,18 @@ export class UserController {
    *       500:
    *         description: Erro interno do servidor
    */
-  deleteUser = async (req: Request, res: Response): Promise<void> => {
+  deleteLead = async (req: Request, res: Response): Promise<void> => {
     try {
       const id = parseInt(req.params.id);
       if (isNaN(id)) {
-        res.status(400).json({ error: 'ID de usuário inválido' });
+        res.status(400).json({ error: 'ID de lead inválido' });
         return;
       }
 
-      await this.userService.deleteUser(id);
+      await this.leadService.deleteLead(id);
       res.status(204).send();
     } catch (error) {
-      if (error instanceof Error && error.message === 'Usuário não encontrado') {
+      if (error instanceof Error && error.message === 'Lead não encontrado') {
         res.status(404).json({ error: error.message });
       } else {
         res.status(500).json({ error: 'Erro interno do servidor' });
@@ -285,10 +285,10 @@ export class UserController {
 
   /**
    * @swagger
-   * /api/users/search:
+   * /api/leads/search:
    *   get:
-   *     summary: Buscar usuários por email ou nome
-   *     tags: [Users]
+   *     summary: Buscar leads por email ou nome
+   *     tags: [Leads]
    *     security:
    *       - bearerAuth: []
    *     parameters:
@@ -332,7 +332,7 @@ export class UserController {
    *       500:
    *         description: Erro interno do servidor
    */
-  searchUsers = async (req: Request, res: Response): Promise<void> => {
+  searchLeads = async (req: Request, res: Response): Promise<void> => {
     try {
       const searchTerm = req.query.q as string;
 
@@ -341,8 +341,8 @@ export class UserController {
         return;
       }
 
-      const users = await this.userService.searchUsers(searchTerm);
-      res.status(200).json(users);
+      const leads = await this.leadService.searchLeads(searchTerm);
+      res.status(200).json(leads);
     } catch (error) {
       if (error instanceof Error) {
         res.status(400).json({ error: error.message });

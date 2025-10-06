@@ -1,11 +1,11 @@
 import { Router } from 'express';
-import userRoutes from './userRoutes';
+import leadRoutes from './leadRoutes';
 import authRoutes from './authRoutes';
 import layoutConfigRoutes from './layoutConfigRoutes';
 
 const router = Router();
 
-router.use('/users', userRoutes);
+router.use('/leads', leadRoutes);
 router.use('/auth', authRoutes);
 router.use('/layout-config', layoutConfigRoutes);
 

@@ -16,7 +16,7 @@ export class AuthController {
      * @swagger
      * /api/auth/register:
      *   post:
-     *     summary: Registrar um novo usuário
+     *     summary: Registrar um novo lead
      *     tags: [Auth]
      *     requestBody:
      *       required: true
@@ -26,7 +26,7 @@ export class AuthController {
      *             type: object
      *     responses:
      *       201:
-     *         description: Usuário registrado com sucesso
+     *         description: Lead registrado com sucesso
      */
     async register(req: Request, res: Response): Promise<void> {
         try {
@@ -50,7 +50,7 @@ export class AuthController {
 
             res.status(201).json({
                 success: true,
-                message: 'Usuário registrado com sucesso',
+                message: 'Lead registrado com sucesso',
                 data: result
             });
         } catch (error) {
@@ -146,13 +146,13 @@ export class AuthController {
      * @swagger
      * /api/auth/me:
      *   get:
-     *     summary: Obter dados do usuário autenticado
+     *     summary: Obter dados do lead autenticado
      *     tags: [Auth]
      *     security:
      *       - bearerAuth: []
      *     responses:
      *       200:
-     *         description: Dados do usuário retornados com sucesso
+     *         description: Dados do lead retornados com sucesso
      */
     async me(req: AuthenticatedRequest, res: Response): Promise<void> {
         try {
@@ -165,19 +165,19 @@ export class AuthController {
                 return;
             }
 
-            const user = await this.authService.getUserById(userId);
-            if (!user) {
+            const lead = await this.authService.getLeadById(userId);
+            if (!lead) {
                 res.status(404).json({
                     success: false,
-                    message: 'Usuário não encontrado'
+                    message: 'Lead não encontrado'
                 });
                 return;
             }
 
             res.status(200).json({
                 success: true,
-                message: 'Dados do usuário retornados com sucesso',
-                data: user
+                message: 'Dados do lead retornados com sucesso',
+                data: lead
             });
         } catch (error) {
             res.status(500).json({
