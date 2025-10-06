@@ -50,12 +50,6 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
 const startServer = async () => {
   try {
     await initializeDatabase();
-
-    app.listen(PORT, () => {
-      console.log(`🚀 Servidor rodando na porta ${PORT}`);
-      console.log(`📚 Documentação Swagger disponível em: http://localhost:${PORT}/api-docs`);
-      console.log(`🔐 Sistema de autenticação JWT ativo`);
-    });
   } catch (error) {
     console.error('❌ Erro ao iniciar servidor:', error);
     process.exit(1);
