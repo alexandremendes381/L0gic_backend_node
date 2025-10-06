@@ -1,38 +1,47 @@
 import bcrypt from 'bcryptjs';
 import * as jwt from 'jsonwebtoken';
-import { Lead } from '../entities/Lead';
-import { LeadRepository } from '../repositories/leadRepository';
+import { Repository } from 'typeorm';
+import { AppDataSource } from '../config/database';
 import { LoginDto, RegisterDto } from '../dto/authDto';
+import { User } from '../entities/User';
 
 export class AuthService {
-    private leadRepository: LeadRepository;
+    private userRepository: Repository<User>;
 
     constructor() {
-        this.leadRepository = new LeadRepository();
+        this.userRepository = AppDataSource.getRepository(User);
     }
 
-    async register(registerDto: RegisterDto): Promise<{ lead: Lead, token: string }> {
+    async register(registerDto: RegisterDto): Promise<{ user: User, token: string }> {
         try {
-            const existingLead = await this.leadRepository.getLeadByEmail(registerDto.email);
-            if (existingLead) {
+            const existingUser = await this.userRepository.findOne({
+                where: { email: registerDto.email, isActive: true }
+            });
+            if (existingUser) {
                 throw new Error('Email já está em uso');
             }
 
-            const leadData = {
+            const hashedPassword = await bcrypt.hash(registerDto.password, 10);
+
+            const userData = {
                 name: registerDto.name,
                 email: registerDto.email,
+                password: hashedPassword,
                 phone: registerDto.phone,
                 position: registerDto.position,
                 birthDate: registerDto.birthDate,
-                message: registerDto.message
+                message: registerDto.message,
+                role: 'admin',
+                isActive: true
             };
 
-            const lead = await this.leadRepository.createLead(leadData);
+            const user = this.userRepository.create(userData);
+            const savedUser = await this.userRepository.save(user);
 
-            const token = this.generateToken(lead.id);
+            const token = this.generateToken(savedUser.id);
 
             return {
-                lead: lead,
+                user: savedUser,
                 token
             };
         } catch (error) {
@@ -43,15 +52,26 @@ export class AuthService {
         }
     }
 
-    async login(loginDto: LoginDto): Promise<{ lead: Lead, token: string }> {
+    async login(loginDto: LoginDto): Promise<{ user: User, token: string }> {
         try {
-            const lead = await this.leadRepository.getLeadByEmail(loginDto.email);
-            if (!lead) {
+            const user = await this.userRepository.findOne({
+                where: { email: loginDto.email, isActive: true }
+            });
+            if (!user) {
                 throw new Error('Credenciais inválidas');
             }
 
-            // Leads não possuem autenticação por senha
-            throw new Error('Leads não podem fazer login. Este endpoint é apenas para usuários administrativos.');
+            const isPasswordValid = await bcrypt.compare(loginDto.password, user.password);
+            if (!isPasswordValid) {
+                throw new Error('Credenciais inválidas');
+            }
+
+            const token = this.generateToken(user.id);
+
+            return {
+                user: user,
+                token
+            };
         } catch (error) {
             if (error instanceof Error) {
                 throw new Error(error.message);
@@ -60,16 +80,18 @@ export class AuthService {
         }
     }
 
-    async getLeadById(id: number): Promise<Lead | null> {
+    async getUserById(id: number): Promise<User | null> {
         try {
-            const lead = await this.leadRepository.getLeadById(id);
-            if (!lead) {
+            const user = await this.userRepository.findOne({
+                where: { id, isActive: true }
+            });
+            if (!user) {
                 return null;
             }
 
-            return lead;
+            return user;
         } catch (error) {
-            throw new Error('Erro ao buscar lead');
+            throw new Error('Erro ao buscar usuário');
         }
     }
 

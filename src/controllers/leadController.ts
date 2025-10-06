@@ -54,6 +54,34 @@ export class LeadController {
    *                 type: string
    *                 example: "Olá, esta é uma mensagem de teste"
    *                 description: "Mensagem (obrigatório, 10-1000 caracteres)"
+   *               utm_source:
+   *                 type: string
+   *                 example: "google"
+   *                 description: "Origem da campanha UTM (opcional, máx 255 caracteres)"
+   *               utm_medium:
+   *                 type: string
+   *                 example: "cpc"
+   *                 description: "Meio da campanha UTM (opcional, máx 255 caracteres)"
+   *               utm_campaign:
+   *                 type: string
+   *                 example: "promo_teste"
+   *                 description: "Nome da campanha UTM (opcional, máx 255 caracteres)"
+   *               utm_term:
+   *                 type: string
+   *                 example: "desenvolvedor backend"
+   *                 description: "Termo da campanha UTM (opcional, máx 255 caracteres)"
+   *               utm_content:
+   *                 type: string
+   *                 example: "banner1"
+   *                 description: "Conteúdo da campanha UTM (opcional, máx 255 caracteres)"
+   *               gclid:
+   *                 type: string
+   *                 example: "123456"
+   *                 description: "Google Click ID para rastreamento (opcional, máx 255 caracteres)"
+   *               fbclid:
+   *                 type: string
+   *                 example: "654321"
+   *                 description: "Facebook Click ID para rastreamento (opcional, máx 255 caracteres)"
    *     responses:
    *       201:
    *         description: Usuário criado com sucesso
@@ -108,6 +136,27 @@ export class LeadController {
    *                     type: string
    *                   message:
    *                     type: string
+   *                   utm_source:
+   *                     type: string
+   *                     nullable: true
+   *                   utm_medium:
+   *                     type: string
+   *                     nullable: true
+   *                   utm_campaign:
+   *                     type: string
+   *                     nullable: true
+   *                   utm_term:
+   *                     type: string
+   *                     nullable: true
+   *                   utm_content:
+   *                     type: string
+   *                     nullable: true
+   *                   gclid:
+   *                     type: string
+   *                     nullable: true
+   *                   fbclid:
+   *                     type: string
+   *                     nullable: true
    *                   createdAt:
    *                     type: string
    *                   updatedAt:
@@ -207,6 +256,27 @@ export class LeadController {
    *               message:
    *                 type: string
    *                 description: "Mensagem (10-1000 caracteres)"
+   *               utm_source:
+   *                 type: string
+   *                 description: "Origem da campanha UTM (opcional, máx 255 caracteres)"
+   *               utm_medium:
+   *                 type: string
+   *                 description: "Meio da campanha UTM (opcional, máx 255 caracteres)"
+   *               utm_campaign:
+   *                 type: string
+   *                 description: "Nome da campanha UTM (opcional, máx 255 caracteres)"
+   *               utm_term:
+   *                 type: string
+   *                 description: "Termo da campanha UTM (opcional, máx 255 caracteres)"
+   *               utm_content:
+   *                 type: string
+   *                 description: "Conteúdo da campanha UTM (opcional, máx 255 caracteres)"
+   *               gclid:
+   *                 type: string
+   *                 description: "Google Click ID para rastreamento (opcional, máx 255 caracteres)"
+   *               fbclid:
+   *                 type: string
+   *                 description: "Facebook Click ID para rastreamento (opcional, máx 255 caracteres)"
    *     responses:
    *       200:
    *         description: Usuário atualizado com sucesso

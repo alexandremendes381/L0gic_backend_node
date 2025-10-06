@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
-import { IsEmail, IsNotEmpty, IsPhoneNumber, IsDateString, Length } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsPhoneNumber, IsDateString, Length, IsOptional, MaxLength } from 'class-validator';
 import { Transform } from 'class-transformer';
 
 @Entity('leads')
@@ -44,6 +44,43 @@ export class Lead {
     @IsNotEmpty({ message: 'Mensagem é obrigatória' })
     @Length(10, 1000, { message: 'Mensagem deve ter entre 10 e 1000 caracteres' })
     message!: string;
+
+    // Campos UTM para rastreamento de campanhas de marketing
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    @IsOptional()
+    @MaxLength(255, { message: 'UTM Source deve ter no máximo 255 caracteres' })
+    utm_source?: string;
+
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    @IsOptional()
+    @MaxLength(255, { message: 'UTM Medium deve ter no máximo 255 caracteres' })
+    utm_medium?: string;
+
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    @IsOptional()
+    @MaxLength(255, { message: 'UTM Campaign deve ter no máximo 255 caracteres' })
+    utm_campaign?: string;
+
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    @IsOptional()
+    @MaxLength(255, { message: 'UTM Term deve ter no máximo 255 caracteres' })
+    utm_term?: string;
+
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    @IsOptional()
+    @MaxLength(255, { message: 'UTM Content deve ter no máximo 255 caracteres' })
+    utm_content?: string;
+
+    // Tracking IDs de plataformas de anúncios
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    @IsOptional()
+    @MaxLength(255, { message: 'Google Click ID deve ter no máximo 255 caracteres' })
+    gclid?: string;
+
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    @IsOptional()
+    @MaxLength(255, { message: 'Facebook Click ID deve ter no máximo 255 caracteres' })
+    fbclid?: string;
 
     @CreateDateColumn()
     createdAt!: Date;
