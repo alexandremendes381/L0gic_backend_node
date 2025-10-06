@@ -30,7 +30,7 @@ export class CreateLeadDto {
     })
     birthDate!: string;
 
-    @IsNotEmpty({ message: 'Mensagem é obrigatória' })
+    @IsNotEmpty({ message: 'Mensagem obrigatória' })
     @Length(10, 1000, { message: 'Mensagem deve ter entre 10 e 1000 caracteres' })
     message!: string;
 
