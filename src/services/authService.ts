@@ -18,20 +18,21 @@ export class AuthService {
                 throw new Error('Email já está em uso');
             }
 
-            const hashedPassword = await bcrypt.hash(registerDto.password, 10);
-
             const leadData = {
-                ...registerDto,
-                password: hashedPassword
+                name: registerDto.name,
+                email: registerDto.email,
+                phone: registerDto.phone,
+                position: registerDto.position,
+                birthDate: registerDto.birthDate,
+                message: registerDto.message
             };
 
             const lead = await this.leadRepository.createLead(leadData);
 
             const token = this.generateToken(lead.id);
-            const { password, ...leadWithoutPassword } = lead;
 
             return {
-                lead: leadWithoutPassword as Lead,
+                lead: lead,
                 token
             };
         } catch (error) {
@@ -49,22 +50,8 @@ export class AuthService {
                 throw new Error('Credenciais inválidas');
             }
 
-            if (!lead.password) {
-                throw new Error('Lead não possui senha definida. Contate o administrador.');
-            }
-
-            const isPasswordValid = await bcrypt.compare(loginDto.password, lead.password);
-            if (!isPasswordValid) {
-                throw new Error('Credenciais inválidas');
-            }
-
-            const token = this.generateToken(lead.id);
-            const { password, ...leadWithoutPassword } = lead;
-
-            return {
-                lead: leadWithoutPassword as Lead,
-                token
-            };
+            // Leads não possuem autenticação por senha
+            throw new Error('Leads não podem fazer login. Este endpoint é apenas para usuários administrativos.');
         } catch (error) {
             if (error instanceof Error) {
                 throw new Error(error.message);
@@ -80,8 +67,7 @@ export class AuthService {
                 return null;
             }
 
-            const { password, ...leadWithoutPassword } = lead;
-            return leadWithoutPassword as Lead;
+            return lead;
         } catch (error) {
             throw new Error('Erro ao buscar lead');
         }

@@ -10,10 +10,6 @@ export class CreateLeadDto {
     @IsNotEmpty({ message: 'Email é obrigatório' })
     email!: string;
 
-    @IsNotEmpty({ message: 'Senha é obrigatória' })
-    @Length(6, 255, { message: 'Senha deve ter no mínimo 6 caracteres' })
-    password!: string;
-
     @IsPhoneNumber('BR', { message: 'Telefone deve ser um número brasileiro válido' })
     @IsNotEmpty({ message: 'Telefone é obrigatório' })
     phone!: string;

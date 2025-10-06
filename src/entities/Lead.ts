@@ -17,10 +17,6 @@ export class Lead {
     @IsNotEmpty({ message: 'Email é obrigatório' })
     email!: string;
 
-    @Column({ type: 'varchar', length: 255, nullable: true, default: 'temp_password' })
-    @Length(6, 255, { message: 'Senha deve ter no mínimo 6 caracteres' })
-    password?: string;
-
     @Column({ type: 'varchar', length: 20 })
     @IsPhoneNumber('BR', { message: 'Telefone deve ser um número brasileiro válido' })
     @IsNotEmpty({ message: 'Telefone é obrigatório' })
