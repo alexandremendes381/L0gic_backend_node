@@ -99,6 +99,7 @@ NODE_ENV=development
 ```bash
 npm run migration:run
 ```
+5. Online: `https://l0gic-backend-node.vercel.app/`
 
 ## Execução
 
@@ -154,7 +155,3 @@ O projeto utiliza class-validator para validação automática de dados de entra
 - `npm run build` - Compila o TypeScript para JavaScript
 - `npm start` - Executa a versão compilada
 - `npm test` - Executa os testes
-
-## Licença
-
-MIT
