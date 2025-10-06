@@ -34,7 +34,6 @@ export class CreateLeadDto {
     @Length(10, 1000, { message: 'Mensagem deve ter entre 10 e 1000 caracteres' })
     message!: string;
 
-    // Campos UTM opcionais para rastreamento de campanhas
     @IsOptional()
     @MaxLength(255, { message: 'UTM Source deve ter no máximo 255 caracteres' })
     utm_source?: string;
@@ -55,7 +54,6 @@ export class CreateLeadDto {
     @MaxLength(255, { message: 'UTM Content deve ter no máximo 255 caracteres' })
     utm_content?: string;
 
-    // Tracking IDs opcionais de plataformas de anúncios
     @IsOptional()
     @MaxLength(255, { message: 'Google Click ID deve ter no máximo 255 caracteres' })
     gclid?: string;
@@ -100,7 +98,6 @@ export class UpdateLeadDto {
     @Length(10, 1000, { message: 'Mensagem deve ter entre 10 e 1000 caracteres' })
     message?: string;
 
-    // Campos UTM opcionais para rastreamento de campanhas
     @IsOptional()
     @MaxLength(255, { message: 'UTM Source deve ter no máximo 255 caracteres' })
     utm_source?: string;
@@ -121,7 +118,6 @@ export class UpdateLeadDto {
     @MaxLength(255, { message: 'UTM Content deve ter no máximo 255 caracteres' })
     utm_content?: string;
 
-    // Tracking IDs opcionais de plataformas de anúncios
     @IsOptional()
     @MaxLength(255, { message: 'Google Click ID deve ter no máximo 255 caracteres' })
     gclid?: string;

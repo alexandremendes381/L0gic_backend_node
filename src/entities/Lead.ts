@@ -45,7 +45,6 @@ export class Lead {
     @Length(10, 1000, { message: 'Mensagem deve ter entre 10 e 1000 caracteres' })
     message!: string;
 
-    // Campos UTM para rastreamento de campanhas de marketing
     @Column({ type: 'varchar', length: 255, nullable: true })
     @IsOptional()
     @MaxLength(255, { message: 'UTM Source deve ter no máximo 255 caracteres' })
@@ -71,7 +70,6 @@ export class Lead {
     @MaxLength(255, { message: 'UTM Content deve ter no máximo 255 caracteres' })
     utm_content?: string;
 
-    // Tracking IDs de plataformas de anúncios
     @Column({ type: 'varchar', length: 255, nullable: true })
     @IsOptional()
     @MaxLength(255, { message: 'Google Click ID deve ter no máximo 255 caracteres' })
